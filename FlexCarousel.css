@@ -28,6 +28,26 @@
   box-shadow: inset 0 0 0 2px rgba(128, 128, 140, 0.55);
 }
 
+/* Responsive: reduce gap and adjust card height for mobile */
+@media (max-width: 768px) {
+  .flex-carousel {
+    /* Reduce gap for mobile - 8 instead of 12 */
+    --flex-carousel-gap: 8;
+  }
+  
+  .flex-carousel__caption {
+    padding: 0 8px;
+  }
+  
+  .flex-carousel__title {
+    font-size: 12px;
+  }
+  
+  .flex-carousel__count {
+    font-size: 10px;
+  }
+}
+
 .flex-carousel__caption {
   position: absolute;
   left: 0;

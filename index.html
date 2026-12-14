@@ -668,7 +668,7 @@
 
     <!-- Dynamic Projects Content Area with FlexCarousel -->
     <div id="projects-content" class="w-full">
-      <div id="flex-carousel-container" class="rounded-3xl border border-neutral-200 bg-[#EFEFEF] overflow-hidden shadow-inner" style="width: 100%; height: 560px; position: relative;">
+      <div id="flex-carousel-container" class="rounded-3xl border border-neutral-200 bg-[#EFEFEF] overflow-hidden shadow-inner" style="width: 100%; height: 400px; position: relative; max-height: 80vh;">
         <!-- FlexCarousel mounts here -->
       </div>
     </div>
@@ -1177,13 +1177,19 @@
     function startCarousel() {
       const container = document.getElementById('flex-carousel-container');
       if (container) {
+        // Calculate responsive gap and card height for mobile
+        const windowWidth = window.innerWidth;
+        const isMobile = windowWidth < 768;
+        // Mobile: smaller gap and slightly shorter cards, taller relative to width
+        const gap = isMobile ? 8 : 12;
+        const cardHeight = isMobile ? 0.45 : 0.5;
         window.flexCarouselInstance = initFlexCarousel(container, {
           items: DEFAULT_ITEMS,
           preset: 'liquid',
           intro: 'rise',
-          cardHeight: 0.5,
-          gap: 12,
-          squeeze: 0.2,
+          cardHeight: cardHeight,
+          gap: gap,
+          squeeze: isMobile ? 0.15 : 0.2,
           focusOnClick: true,
           captions: true,
           onSelect: (index, item) => {
